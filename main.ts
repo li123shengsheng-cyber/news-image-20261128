@@ -210,7 +210,7 @@ function encodePNG(): Buffer {
 }
 
 // -------------------------------------------------------------- icons --
-// Small pictograms drawn inside a 120x120 box at (x, y). Each is a few
+// Small pictograms drawn inside a 150x150 box at (x, y). Each is a few
 // flat shapes in the panel's accent colour, readable at thumbnail size.
 function burst(x: number, y: number, cx: number, cy: number, r: number, c: RGB): void {
   for (let k = 0; k < 12; k++) {
@@ -221,56 +221,56 @@ function burst(x: number, y: number, cx: number, cy: number, r: number, c: RGB):
   disc(cx, cy, Math.round(r * 0.3), c);
 }
 function iconBlast(x: number, y: number): void {
-  rect(x, y + 78, 120, 42, [120, 120, 118]); // school block
-  rect(x + 14, y + 88, 18, 32, PAPER); rect(x + 44, y + 88, 18, 32, PAPER);
-  rect(x + 74, y + 88, 18, 32, PAPER); rect(x + 100, y + 88, 8, 32, PAPER);
-  burst(x, y, x + 60, y + 46, 44, ORANGE);
-  burst(x, y, x + 60, y + 46, 26, GOLD);
-  disc(x + 60, y + 46, 10, RED);
+  rect(x, y + 98, 150, 52, [120, 120, 118]); // school block
+  rect(x + 18, y + 110, 22, 40, PAPER); rect(x + 55, y + 110, 22, 40, PAPER);
+  rect(x + 92, y + 110, 22, 40, PAPER); rect(x + 125, y + 110, 10, 40, PAPER);
+  burst(x, y, x + 75, y + 58, 55, ORANGE);
+  burst(x, y, x + 75, y + 58, 32, GOLD);
+  disc(x + 75, y + 58, 12, RED);
 }
 function iconDrones(x: number, y: number): void {
-  rect(x, y, 120, 120, [30, 42, 58]);
-  for (const [dx, dy] of [[18, 26], [86, 20], [52, 58], [26, 84], [88, 82]] as const) {
-    line(x + dx, y + dy, x + dx + 16, y + dy, [200, 210, 220]);
-    line(x + dx + 8, y + dy - 3, x + dx + 8, y + dy + 3, [200, 210, 220]);
-    disc(x + dx + 8, y + dy, 4, [200, 210, 220]);
+  rect(x, y, 150, 150, [30, 42, 58]);
+  for (const [dx, dy] of [[22, 32], [108, 25], [65, 72], [32, 105], [110, 102]] as const) {
+    line(x + dx, y + dy, x + dx + 20, y + dy, [200, 210, 220]);
+    line(x + dx + 10, y + dy - 4, x + dx + 10, y + dy + 4, [200, 210, 220]);
+    disc(x + dx + 10, y + dy, 5, [200, 210, 220]);
   }
-  line(x + 8, y + 108, x + 112, y + 108, GOLD);
-  line(x + 30, y + 112, x + 30, y + 118, GOLD); line(x + 90, y + 112, x + 90, y + 118, GOLD);
+  line(x + 10, y + 135, x + 140, y + 135, GOLD);
+  line(x + 38, y + 140, x + 38, y + 148, GOLD); line(x + 112, y + 140, x + 112, y + 148, GOLD);
 }
 function iconShield(x: number, y: number): void {
-  rect(x, y, 120, 120, [16, 68, 92]);
-  tri(x + 60, y + 14, x + 22, y + 34, x + 98, y + 34, [240, 244, 246]);
-  rect(x + 22, y + 34, 76, 44, [240, 244, 246]);
-  tri(x + 60, y + 106, x + 22, y + 78, x + 98, y + 78, [240, 244, 246]);
-  line(x + 38, y + 58, x + 54, y + 74, RED); line(x + 54, y + 74, x + 84, y + 40, RED);
-  thickLine(x + 38, y + 58, x + 54, y + 74, 2, RED);
-  thickLine(x + 54, y + 74, x + 84, y + 40, 2, RED);
+  rect(x, y, 150, 150, [16, 68, 92]);
+  tri(x + 75, y + 18, x + 28, y + 42, x + 122, y + 42, [240, 244, 246]);
+  rect(x + 28, y + 42, 95, 55, [240, 244, 246]);
+  tri(x + 75, y + 132, x + 28, y + 98, x + 122, y + 98, [240, 244, 246]);
+  line(x + 48, y + 72, x + 68, y + 92, RED); line(x + 68, y + 92, x + 105, y + 50, RED);
+  thickLine(x + 48, y + 72, x + 68, y + 92, 3, RED);
+  thickLine(x + 68, y + 92, x + 105, y + 50, 3, RED);
 }
 function iconBallot(x: number, y: number): void {
-  rect(x, y, 120, 120, [14, 110, 110]);
-  rect(x + 26, y + 58, 68, 48, PAPER);
-  rect(x + 18, y + 48, 84, 12, [220, 220, 214]);
-  rect(x + 52, y + 44, 16, 8, NAVY);
-  line(x + 36, y + 74, x + 50, y + 92, TEAL); line(x + 50, y + 92, x + 82, y + 62, TEAL);
-  thickLine(x + 36, y + 74, x + 50, y + 92, 2, TEAL);
-  thickLine(x + 50, y + 92, x + 82, y + 62, 2, TEAL);
-  disc(x + 60, y + 26, 12, GOLD); disc(x + 60, y + 26, 7, [14, 110, 110]);
+  rect(x, y, 150, 150, [14, 110, 110]);
+  rect(x + 32, y + 72, 85, 60, PAPER);
+  rect(x + 22, y + 60, 105, 15, [220, 220, 214]);
+  rect(x + 65, y + 55, 20, 10, NAVY);
+  line(x + 45, y + 92, x + 62, y + 115, TEAL); line(x + 62, y + 115, x + 102, y + 78, TEAL);
+  thickLine(x + 45, y + 92, x + 62, y + 115, 3, TEAL);
+  thickLine(x + 62, y + 115, x + 102, y + 78, 3, TEAL);
+  disc(x + 75, y + 32, 15, GOLD); disc(x + 75, y + 32, 9, [14, 110, 110]);
 }
 function iconParliament(x: number, y: number): void {
-  rect(x, y, 120, 120, [96, 28, 44]);
-  tri(x + 60, y + 18, x + 20, y + 44, x + 100, y + 44, GOLD);
-  rect(x + 26, y + 50, 10, 46, PAPER); rect(x + 55, y + 50, 10, 46, PAPER);
-  rect(x + 84, y + 50, 10, 46, PAPER);
-  rect(x + 18, y + 96, 84, 8, PAPER);
-  line(x + 14, y + 112, x + 106, y + 112, GOLD);
-  tri(x + 106, y + 102, x + 106, y + 120, x + 92, y + 111, GOLD);
+  rect(x, y, 150, 150, [96, 28, 44]);
+  tri(x + 75, y + 22, x + 25, y + 55, x + 125, y + 55, GOLD);
+  rect(x + 32, y + 62, 12, 58, PAPER); rect(x + 69, y + 62, 12, 58, PAPER);
+  rect(x + 105, y + 62, 12, 58, PAPER);
+  rect(x + 22, y + 120, 105, 10, PAPER);
+  line(x + 18, y + 140, x + 132, y + 140, GOLD);
+  tri(x + 132, y + 128, x + 132, y + 150, x + 115, y + 139, GOLD);
 }
 function iconCross(x: number, y: number): void {
-  rect(x, y, 120, 120, [240, 240, 236]);
-  rect(x + 48, y + 22, 24, 76, RED); rect(x + 22, y + 48, 76, 24, RED);
-  line(x + 8, y + 104, x + 52, y + 104, INK); line(x + 68, y + 104, x + 112, y + 104, INK);
-  line(x + 60, y + 100, x + 60, y + 108, INK);
+  rect(x, y, 150, 150, [240, 240, 236]);
+  rect(x + 60, y + 28, 30, 95, RED); rect(x + 28, y + 60, 95, 30, RED);
+  line(x + 10, y + 130, x + 65, y + 130, INK); line(x + 85, y + 130, x + 140, y + 130, INK);
+  line(x + 75, y + 125, x + 75, y + 135, INK);
 }
 
 // ------------------------------------------------------------- layout --
@@ -299,14 +299,15 @@ function drawPanel(x: number, y: number, w: number, h: number, s: Story): void {
   rect(x, y, w, h, INK); // border drawn as outline below (re-fill edges)
   rect(x + 1, y + 1, w - 2, h - 2, [255, 255, 255]);
   rect(x + 1, y + 1, w - 2, 6, s.accent);
+  rect(x + 1, y + h - 7, w - 2, 6, s.accent); // bottom bar mirrors the top
   const ix = x + 14, iy = y + 34;
-  rect(ix - 2, iy - 2, 124, 124, s.accent);
-  rect(ix, iy, 120, 120, [255, 255, 255]);
+  rect(ix - 2, iy - 2, 154, 154, s.accent);
+  rect(ix, iy, 150, 150, [255, 255, 255]);
   s.icon(ix, iy);
-  const tx = ix + 138;
+  const tx = ix + 164;
   drawText(tx, y + 22, s.kicker, 2, s.accent);
-  drawWrapped(tx, y + 52, s.head, 2, INK, 24);
-  drawWrapped(tx, y + 118, s.sub, 2, [70, 70, 74], 24);
+  drawWrapped(tx, y + 52, s.head, 2, INK, 20);
+  drawWrapped(tx, y + 118, s.sub, 2, [70, 70, 74], 20);
 }
 
 function main(): void {
@@ -324,11 +325,13 @@ function main(): void {
   STORIES.forEach((s, i) => {
     drawPanel(gx0 + (i % 2) * (gw + gap), gy0 + Math.floor(i / 2) * (gh + gap), gw, gh, s);
   });
-  // Footer strip: the rest of the day
+  // Footer strip: the rest of the day, two lines at body size so it still
+  // reads when the page is shown small.
   const fy = gy0 + 3 * gh + 2 * gap + 8;
-  rect(16, fy, 992, 64, INK);
-  drawText(32, fy + 12, 'ALSO TODAY:', 2, GOLD);
-  drawWrapped(32, fy + 34, 'Kenya cult leader guilty over 123 deaths - Germany passes 556bn budget - Italy into Davis Cup final - Markets rebound', 1, [240, 240, 236], 118);
+  rect(16, fy, 992, 76, INK);
+  drawText(32, fy + 10, 'ALSO TODAY:', 2, GOLD);
+  drawText(32, fy + 32, 'Kenya cult leader guilty over 123 deaths - Germany passes 556bn budget', 2, [240, 240, 236]);
+  drawText(32, fy + 54, 'Italy into Davis Cup final - Markets rebound', 2, [240, 240, 236]);
   // Thin outer frame
   rect(0, 0, W, 8, INK); rect(0, H - 8, W, 8, INK);
   rect(0, 0, 8, H, INK); rect(W - 8, 0, 8, H, INK);
